@@ -1,7 +1,6 @@
-import { useMemo } from "react";
-import { useQuery } from "@/hooks/useReactQueryReplacement";
-import { useDebounce } from "@/hooks/use-debounce";
-import { searchService } from "@/services/searchService";
+import { useState, useEffect } from "react";
+import { createClient } from "@/lib/supabase/client";
+
 export type CommandSearchResultType = "club" | "event" | "person";
 
 export interface CommandSearchResult {
@@ -44,35 +43,7 @@ export function useCommandPaletteSearch(
   categoryFilter: string | null = null,
   dateFilter: "this_week" | null = null,
 ) {
-  const debouncedQuery = useDebounce(query, 200);
-
-  const { data = [], isLoading } = useQuery({
-    queryKey: ["command-palette-search", debouncedQuery, categoryFilter, dateFilter],
-    enabled: Boolean(debouncedQuery.trim()),
-    queryFn: async () => {
-      const results = await searchService.searchEvents({
-        query: debouncedQuery,
-        categoryFilter,
-        dateFilter,
-      });
-
-      return results.map((event: { id: string; title: string }) => ({
-        id: event.id,
-        type: "event" as const,
-        label: event.title,
-        sublabel: "Event",
-        path: `/events/${event.id}`,
-      }));
-    },
-  });
-
-  const results = useMemo(() => data, [data]);
-
-  return {
-    results,
-    isLoading,
-  };
-}  const [results, setResults] = useState<CommandSearchResult[]>([]);
+  const [results, setResults] = useState<CommandSearchResult[]>([]);
   const [isLoading, setIsLoading] = useState(false);
 
   useEffect(() => {

@@ -133,7 +133,7 @@ const Timeline: React.FC<TimelineProps> = ({ milestones, className = "" }) => {
 
   return (
     <div
-      className={`relative w-full ${className}`}
+      className={`relative w-full overflow-hidden ${className}`}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
     >

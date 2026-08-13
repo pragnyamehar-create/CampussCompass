@@ -161,7 +161,7 @@ function AnalyticsLoadProgress({ isLoading }: { isLoading: boolean }) {
 
   return (
     <div
-      className="lg:col-span-3 neu-border bg-white p-4 transition-opacity duration-300"
+      className="md:col-span-2 lg:col-span-3 neu-border bg-white p-4 transition-opacity duration-300"
       role="status"
       aria-live="polite"
     >
@@ -411,12 +411,12 @@ export default function DashboardOverview() {
   if (!user) return null;
 
   return (
-    <div className="mx-auto grid max-w-7xl gap-6 lg:grid-cols-3">
+    <div className="mx-auto grid max-w-7xl gap-6 md:grid-cols-2 lg:grid-cols-3">
       {showBanner && (
         <div
           className={`transition-all duration-700 ease-out transform ${
             animateIn ? "opacity-100 translate-y-0 scale-100" : "opacity-0 -translate-y-4 scale-95"
-          } lg:col-span-3 neu-border bg-lavender p-6 md:p-8 relative neu-shadow mb-2 overflow-hidden`}
+          } md:col-span-2 lg:col-span-3 neu-border bg-lavender p-6 md:p-8 relative neu-shadow mb-2 overflow-hidden`}
         >
           {/* Absolute decorative pattern or circles in background */}
           <div className="absolute -top-12 -right-12 w-40 h-40 bg-peach rounded-full border-4 border-black opacity-30 pointer-events-none" />
@@ -534,7 +534,7 @@ export default function DashboardOverview() {
 
       <AnalyticsLoadProgress isLoading={isAnalyticsLoading} />
 
-      <div className="lg:col-span-3">
+      <div className="md:col-span-2 lg:col-span-3">
         <RecommendedCarousel
           userId={user?.id || ""}
           hasInterestVector={!!profile?.interest_vector}
@@ -544,7 +544,7 @@ export default function DashboardOverview() {
         />
       </div>
 
-      <div className="lg:col-span-3">
+      <div className="md:col-span-2 lg:col-span-3">
         {isTrendingLoading ? (
           <TrendingCarouselSkeleton />
         ) : (
@@ -673,21 +673,21 @@ export default function DashboardOverview() {
           )}
         </Widget>
 
-        <Widget title="Campus Engagement Map" className="lg:col-span-3">
+        <Widget title="Campus Engagement Map" className="md:col-span-2 lg:col-span-3">
           <LazyHydrate height="260px">
             <AttendanceHeatmap userId={user.id} />
           </LazyHydrate>
         </Widget>
       </ErrorBoundary>
 
-      <Widget title="Campus Engagement Map" className="lg:col-span-3">
+      <Widget title="Campus Engagement Map" className="md:col-span-2 lg:col-span-3">
         <LazyHydrate height="260px">
           <AttendanceHeatmap userId={user.id} />
         </LazyHydrate>
       </Widget>
 
       <ErrorBoundary fallback={<WidgetError title="Recent activity" />}>
-        <Widget title="Recent activity" className="lg:col-span-3">
+        <Widget title="Recent activity" className="md:col-span-2 lg:col-span-3">
           {isActivityLoading ? (
             <WidgetListSkeleton rows={4} />
           ) : recentActivity.length === 0 ? (

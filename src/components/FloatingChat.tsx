@@ -6,6 +6,7 @@ import MessageCircle from "lucide-react/dist/esm/icons/message-circle";
 import { createClient } from "@/lib/supabase/client";
 import type { User } from "@supabase/supabase-js";
 import { useOptionalModal } from "@/components/modal/ModalContext";
+import { useScrollDirection } from "@/hooks/useScrollDirection";
 
 /** Bubble diameter in px — >= 48px touch target per issue #1873. */
 export const BUBBLE_SIZE = 56;
@@ -91,6 +92,9 @@ export function FloatingChat() {
   const x = useMotionValue(viewport.width - BUBBLE_SIZE - EDGE_MARGIN);
   const y = useMotionValue(viewport.height * 0.55);
   const didDragRef = useRef(false);
+
+  const { direction } = useScrollDirection();
+  const isScrollingDown = direction === "down";
 
   const dragConstraints = useMemo(
     () => ({
@@ -185,7 +189,9 @@ export function FloatingChat() {
         onClick={handleClick}
         style={{ x, y, zIndex, touchAction: "none" }}
         whileTap={{ scale: 0.92 }}
-        className="fixed left-0 top-0 flex h-14 w-14 cursor-grab items-center justify-center overflow-hidden rounded-full border-2 border-black bg-brand-blue-dark text-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:bg-brand-blue-alt active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2"
+        className={`fixed left-0 top-0 flex h-14 w-14 cursor-grab items-center justify-center overflow-hidden rounded-full border-2 border-black bg-brand-blue-dark text-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:bg-brand-blue-alt active:cursor-grabbing focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 transition-opacity duration-300 ${
+          isScrollingDown ? "opacity-0 pointer-events-none" : "opacity-100 pointer-events-auto"
+        }`}
       >
         {user.user_metadata?.avatar_url ? (
           <img

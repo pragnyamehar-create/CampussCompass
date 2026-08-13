@@ -410,8 +410,8 @@ function EventsPage() {
                 />
               </div>
 
-              <div className="flex flex-wrap items-center gap-2">
-                <label className="neu-border flex cursor-pointer select-none items-center gap-2 bg-white px-3 py-2 font-mono text-xs font-bold uppercase transition-colors hover:bg-white md:mr-2 text-black">
+              <div className="flex overflow-x-auto md:flex-wrap items-center gap-2 w-full max-w-full scrollbar-hide pb-2 md:pb-0 scroll-smooth">
+                <label className="neu-border flex cursor-pointer select-none items-center gap-2 bg-white px-3 py-2 font-mono text-xs font-bold uppercase transition-colors hover:bg-white md:mr-2 text-black shrink-0">
                   <input
                     type="checkbox"
                     checked={hidePastEvents}
@@ -424,7 +424,7 @@ function EventsPage() {
                   <button
                     key={t}
                     onClick={() => setFilter(t)}
-                    className={`neu-border px-3 py-2 font-mono text-xs font-bold uppercase ${filter === t ? "bg-black text-cream" : "bg-white text-black"}`}
+                    className={`neu-border px-3 py-2 font-mono text-xs font-bold uppercase shrink-0 ${filter === t ? "bg-black text-cream" : "bg-white text-black"}`}
                   >
                     {t}
                   </button>
@@ -432,7 +432,7 @@ function EventsPage() {
                 {filter !== "All" && (
                   <button
                     onClick={() => setFilter("All")}
-                    className="neu-border bg-white px-3 py-2 font-mono text-xs font-bold uppercase transition-colors hover:bg-cream cursor-pointer"
+                    className="neu-border bg-white px-3 py-2 font-mono text-xs font-bold uppercase transition-colors hover:bg-cream cursor-pointer shrink-0"
                   >
                     Clear All
                   </button>

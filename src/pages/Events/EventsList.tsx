@@ -946,8 +946,8 @@ export default function EventsList() {
                       {sortedEvents.length} event{sortedEvents.length !== 1 ? "s" : ""} found
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2">
-                      <label className="neu-border flex cursor-pointer select-none items-center gap-2 bg-white px-3 py-2 font-mono text-xs font-bold uppercase transition-colors hover:bg-white md:mr-2 text-black">
+                    <div className="flex overflow-x-auto md:flex-wrap items-center gap-2 w-full max-w-full scrollbar-hide pb-2 md:pb-0 scroll-smooth">
+                      <label className="neu-border flex cursor-pointer select-none items-center gap-2 bg-white px-3 py-2 font-mono text-xs font-bold uppercase transition-colors hover:bg-white md:mr-2 text-black shrink-0">
                         <input
                           type="checkbox"
                           checked={hidePastEvents}
@@ -962,7 +962,7 @@ export default function EventsList() {
                           <button
                             type="button"
                             aria-label="Choose event date filter"
-                            className="neu-border flex items-center gap-2 bg-white px-3 py-2 font-mono text-xs font-bold uppercase transition-colors hover:bg-cream text-black md:mr-2 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+                            className="neu-border flex items-center gap-2 bg-white px-3 py-2 font-mono text-xs font-bold uppercase transition-colors hover:bg-cream text-black md:mr-2 cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black shrink-0"
                           >
                             {" "}
                             <CalendarIcon className="h-4 w-4" />
@@ -1038,7 +1038,7 @@ export default function EventsList() {
                           key={t}
                           onClick={() => setFilter(t)}
                           aria-pressed={filter === t}
-                          className={`neu-border px-3 py-2 font-mono text-xs font-bold uppercase transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black ${
+                          className={`neu-border px-3 py-2 font-mono text-xs font-bold uppercase transition-colors duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black shrink-0 ${
                             filter === t
                               ? filterColors[t] || "bg-black text-cream"
                               : "bg-white text-black"
@@ -1057,7 +1057,7 @@ export default function EventsList() {
                             setDateFilterType("all");
                             setSpecificDate(undefined);
                           }}
-                          className="neu-border bg-white px-3 py-2 font-mono text-xs font-bold uppercase transition-colors hover:bg-cream cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black"
+                          className="neu-border bg-white px-3 py-2 font-mono text-xs font-bold uppercase transition-colors hover:bg-cream cursor-pointer focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black shrink-0"
                         >
                           Clear Filters
                         </button>

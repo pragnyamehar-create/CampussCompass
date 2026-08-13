@@ -63,7 +63,7 @@ const TimelineEvent: React.FC<TimelineEventProps> = ({ milestone, index, isActiv
         delay: index * 0.1,
         scale: { type: "spring", stiffness: 300, damping: 20 },
       }}
-      className="relative flex-shrink-0 w-[80%] sm:w-[60%] md:w-[40%] lg:w-[30%] scroll-snap-align-center z-10"
+      className="relative flex-shrink-0 w-[85vw] sm:w-[60%] md:w-[40%] lg:w-[30%] scroll-snap-align-center z-10"
       style={{
         // Enforce scroll snap alignment for the fluid snapping behavior
         scrollSnapAlign: "center",
@@ -71,7 +71,7 @@ const TimelineEvent: React.FC<TimelineEventProps> = ({ milestone, index, isActiv
     >
       <div
         className={`
-          relative h-full p-6 rounded-2xl shadow-xl transition-all duration-300
+          relative h-full p-4 sm:p-6 rounded-2xl shadow-xl transition-all duration-300
           bg-white dark:bg-slate-800 
           border-2 
           ${
@@ -104,7 +104,7 @@ const TimelineEvent: React.FC<TimelineEventProps> = ({ milestone, index, isActiv
           </div>
 
           {/* Event Title */}
-          <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-3 leading-tight">
+          <h3 className="text-lg sm:text-xl font-bold text-gray-900 dark:text-white mb-3 leading-tight break-words">
             {milestone.title}
           </h3>
 
@@ -121,7 +121,7 @@ const TimelineEvent: React.FC<TimelineEventProps> = ({ milestone, index, isActiv
           )}
 
           {/* Event Description */}
-          <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">
+          <p className="text-gray-600 dark:text-gray-300 text-xs sm:text-sm leading-relaxed break-words">
             {milestone.description}
           </p>
         </div>

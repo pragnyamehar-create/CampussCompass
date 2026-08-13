@@ -238,17 +238,19 @@ export default function Profile() {
 
           <div className="flex-1 text-center md:text-left space-y-4">
             <div>
-              <h1 className="text-4xl md:text-5xl font-bold font-display text-black">
+              <h1 className="text-4xl md:text-5xl font-bold font-display text-black break-words [overflow-wrap:anywhere]">
                 {profile.full_name || "Unknown User"}
               </h1>
-              <p className="font-mono text-lg text-gray-600 mt-1">@{profile.handle}</p>
+              <p className="font-mono text-lg text-gray-600 mt-1 break-words [overflow-wrap:anywhere]">
+                @{profile.handle}
+              </p>
             </div>
 
             <div className="flex flex-wrap items-center justify-center md:justify-start gap-4 font-mono text-sm text-black">
               {profile.college && (
                 <div className="flex items-center gap-1.5">
-                  <MapPin size={16} className="text-brand-amber-base" />
-                  {profile.college}
+                  <MapPin size={16} className="text-brand-amber-base shrink-0" />
+                  <span className="break-words [overflow-wrap:anywhere]">{profile.college}</span>
                 </div>
               )}
               {profile.linkedin_url && (
@@ -265,7 +267,7 @@ export default function Profile() {
             </div>
 
             {profile.bio && (
-              <p className="font-mono text-sm leading-relaxed max-w-2xl mx-auto md:mx-0">
+              <p className="font-mono text-sm leading-relaxed max-w-2xl mx-auto md:mx-0 break-words [overflow-wrap:anywhere]">
                 {profile.bio}
               </p>
             )}
